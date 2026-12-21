@@ -6,28 +6,25 @@
     {
       "show": true,
       "date": "Dezember 2026",
-      "text": "Neuer Artikel in der Zeitschrift XY erschienen.",
-      "url": ""
+      "text": "Neuer Artikel in der Zeitschrift XY erschienen."
     },
     {
       "show": true,
       "date": "Oktober 2026",
-      "text": "Vortrag auf der Konferenz XY in Hamburg.",
-      "url": ""
+      "text": "Vortrag auf der Konferenz XY in Hamburg."
     }
   ],
   "projects": [
     {
       "show": true,
       "title": "Projekt 1 – Kurzer Titel",
-      "text": "Ein bis zwei Sätze zum Projekt.",
+      "text": "Ein bis zwei Sätze zum Projekt. https://danieldevito82.github.io/Website-Selbstdarstellung/ ",
       "note": "Gefördert durch die DFG, 2024–2027"
     },
     {
       "show": true,
       "title": "Projekt 2 – Kurzer Titel",
-      "text": "Ein bis zwei Sätze zum Projekt.",
-      "note": ""
+      "text": "Ein bis zwei Sätze zum Projekt."
     }
   ],
   "impressum": "## Angaben gemäß § 5 DDG\nVorname Nachname\nStraße Hausnummer\nPLZ Ort\nDeutschland\n\n## Kontakt\nE-Mail: vorname.nachname@uni-beispiel.de\nTelefon: +49 …\n\n## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV\nVorname Nachname, Anschrift wie oben\n\n## Haftung für Links\nDiese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.",
