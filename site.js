@@ -37,8 +37,55 @@
       h = `<h3>${esc((i < 0 ? p : p.slice(0, i)).slice(3))}</h3>`;
       p = i < 0 ? '' : p.slice(i + 1).trim();
     }
-    return h + (p ? `<p>${esc(p).replace(/\n/g, '<br>')}</p>` : '');
+    return h + (p ? `<p>${autolink(esc(p)).replace(/\n/g, '<br>')}</p>` : '');
   }).join('');
+  // Macht aus nackten Adressen im Text klickbare Links (Text ist bereits escaped)
+  const autolink = t => t.replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])|\b(www\.[^\s<]+[^\s<.,;:!?)\]'"])|\b([\w.+-]+@[\w-]+(\.[\w-]+)+)/g,
+    (m, url, www, mail) => url ? `<a href="${url}">${url}</a>` : www ? `<a href="https://${www}">${www}</a>` : `<a href="mailto:${mail}">${mail}</a>`);
+
+  // Formatierter Text aus dem Editor der Admin-Konsole: nur sichere Elemente bleiben erhalten
+  const ALLOWED = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'S', 'DEL', 'A', 'UL', 'OL', 'LI', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'SMALL', 'SUB', 'SUP', 'CODE', 'HR', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD']);
+  function clean(html) {
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    (function walk(node) {
+      for (const el of [...node.childNodes]) {
+        if (el.nodeType === 3) {
+          if (!el.parentElement || el.parentElement.closest('a')) continue;
+          const linked = autolink(esc(el.textContent));
+          if (linked !== esc(el.textContent)) { const s = document.createElement('template'); s.innerHTML = linked; el.replaceWith(s.content); }
+          continue;
+        }
+        if (el.nodeType !== 1) { el.remove(); continue; }
+        if (!ALLOWED.has(el.tagName)) {
+          if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED'].includes(el.tagName)) el.remove();
+          else { walk(el); el.replaceWith(...el.childNodes); }
+          continue;
+        }
+        const href = el.getAttribute('href');
+        for (const a of [...el.attributes]) el.removeAttribute(a.name);
+        if (el.tagName === 'A' && href && /^(https?:|mailto:|tel:|\/|#|[\w.-]+\.(html?|pdf)$|images\/)/i.test(href.trim())) el.setAttribute('href', href.trim());
+        walk(el);
+      }
+    })(t.content);
+    const d = document.createElement('div');
+    d.appendChild(t.content);
+    return d.innerHTML;
+  }
+  const rich = t => {
+    t = (t || '').trim();
+    if (!t) return '';
+    return `<div class="rt">${/<\/?[a-z][^>]*>/i.test(t) ? clean(t) : paras(t)}</div>`;
+  };
+
+  // Links zu anderen Websites öffnen in einem neuen Tab
+  function externalLinks() {
+    for (const a of app.querySelectorAll('a[href]')) {
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch { continue; }
+      if (/^https?:$/.test(u.protocol) && u.host !== location.host) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    }
+  }
+
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { } }
@@ -63,11 +110,11 @@
 
   // Abschnitte der Startseite, in dieser Reihenfolge
   const SECTIONS = [
-    ['about', 'about', d => d.about ? paras(d.about) : ''],
+    ['about', 'about', d => rich(d.about)],
     ['news', 'news', d => list(d.news, n =>
-      `<li><span class="date">${esc(n.date)}</span>${esc(n.text)}${n.url ? ' ' + link(n.url, '→') : ''}</li>`)],
+      `<li><span class="date">${esc(n.date)}</span>${rich(n.text)}${n.url ? ' ' + link(n.url, '→') : ''}</li>`)],
     ['research', 'research', d => list(d.projects, p =>
-      `<li><strong>${esc(p.title)}</strong><br>${esc(p.text)}${p.note ? ` <span class="meta">${esc(p.note)}</span>` : ''}</li>`)],
+      `<li><strong>${esc(p.title)}</strong>${rich(p.text)}${p.note ? ` <span class="meta">${esc(p.note)}</span>` : ''}</li>`)],
     ['publications', 'publications', () => list(S.publications, p =>
       `<li>${esc(p.authors)}${p.year ? ` (${esc(p.year)})` : ''}. ${link(p.url, p.title)}.` +
       `${p.journal ? ` <em>${esc(p.journal)}</em>` : ''}${p.details ? `, ${esc(p.details)}` : ''}${p.journal || p.details ? '.' : ''}</li>`)
@@ -141,7 +188,7 @@
     const key = page === 'impressum' ? 'impressum' : 'privacy';
     const text = page === 'impressum' ? L.impressum : L.privacy;
     app.innerHTML = topBar() + `<p class="back"><a href="index.html">${UI[lang].back}</a></p>` +
-      `<article class="legal"><h1>${UI[lang][key]}</h1>${paras(text)}</article>` + footer();
+      `<article class="legal"><h1>${UI[lang][key]}</h1>${rich(text)}</article>` + footer();
   }
 
   function render() {
@@ -150,6 +197,7 @@
     document.title = title;
     setMeta('description', L.description);
     page === 'index' ? renderHome() : renderLegal();
+    externalLinks();
     const b = document.getElementById('lang');
     if (b) b.onclick = () => { lang = UI[lang].otherLang; store.set('lang', lang); load(); };
   }

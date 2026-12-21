@@ -10,6 +10,8 @@ In der Konsole gibt es drei Bereiche:
 | **2 · Texte Deutsch** | Position, Über mich, Aktuelles, Forschungsprojekte, Impressum, Datenschutzerklärung, Kurzbeschreibung für Google. |
 | **3 · Texts English** | Dasselbe auf Englisch. |
 
+Die längeren Texte (Über mich, Aktuelles, Projektbeschreibungen, Impressum, Datenschutz) haben einen **Texteditor** wie in Word: fett, kursiv, unterstrichen, Überschriften (für größere Schrift), Listen, Zitate und Links. Links, auch einfach eingetippte Adressen wie `https://…` oder `www.…`, sind auf der Website klickbar. Links zu anderen Websites öffnen sich in einem neuen Tab.
+
 Jeder einzelne Eintrag (Publikation, Vortrag, Meldung, Projekt) hat zusätzlich einen Schalter **Anzeigen**, mit dem du ihn ausblenden kannst, ohne ihn zu löschen.
 
 **Beispiel Profile:** Der Bereich „Profile“ ist jetzt ausgeschaltet. Sobald du Links hast, trägst du sie unter *Wissenschaftliche Profile* ein und setzt bei *Bereiche ein- und ausschalten* den Haken bei *Profile*. Leere Felder werden nie angezeigt.
