@@ -1,0 +1,73 @@
+/* ===== Farben & Grundlayout – hier anpassen ===== */
+:root {
+  --text: #1a1a1a;
+  --muted: #666;
+  --bg: #fdfdfb;
+  --link: #1f4e8c;
+  --line: #e3e3e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { --text: #e8e8e6; --muted: #a0a09c; --bg: #161616; --link: #8fb4ff; --line: #333; }
+}
+:root[data-theme=dark] { --text: #e8e8e6; --muted: #a0a09c; --bg: #161616; --link: #8fb4ff; --line: #333; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+main {
+  max-width: 42rem;          /* angenehme Zeilenlänge */
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+header { display: flex; align-items: center; gap: 1.5rem; }
+/* Porträtfoto: rund, 120 px */
+.foto { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; }
+.platzhalter { background: var(--line); display: grid; place-items: center; overflow: hidden; }
+.platzhalter svg { width: 100%; height: 100%; fill: var(--muted); opacity: .55; }
+header h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; font-weight: normal; }
+header p { margin: 0; color: var(--muted); }
+nav { margin: 1.5rem 0 2.5rem; font-family: system-ui, sans-serif; font-size: .95rem; }
+nav a { margin-right: 1.1rem; white-space: nowrap; display: inline-block; padding: .2rem 0; }
+h2 {
+  font-size: 1.05rem;
+  font-family: system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+  margin: 2.5rem 0 1rem;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+ul.list { list-style: none; padding: 0; margin: 0; }
+ul.list li { margin-bottom: 1rem; }
+.meta { color: var(--muted); font-size: .95rem; }
+footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; font-family: system-ui, sans-serif; }
+@media (max-width: 480px) {
+  body { font-size: 1.05rem; }
+  main { padding-top: 2rem; }
+  header h1 { font-size: 1.6rem; }
+  header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .foto { width: 96px; height: 96px; }
+}
+
+/* ===== Ergänzungen ===== */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.top { display: flex; justify-content: flex-end; font-family: system-ui, sans-serif; font-size: .9rem; margin-bottom: 1rem; }
+button.lang { font: inherit; color: var(--link); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; cursor: pointer; min-height: 36px; }
+button.lang:hover { border-color: var(--link); }
+button.lang:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.date { color: var(--muted); font-family: system-ui, sans-serif; font-size: .9rem; display: block; }
+.legal h1 { font-size: 1.8rem; font-weight: normal; margin: 0 0 1.5rem; line-height: 1.2; }
+.legal h3 { font-family: system-ui, sans-serif; font-size: 1rem; margin: 2rem 0 .5rem; }
+.legal p { margin: 0 0 1rem; }
+.back { font-family: system-ui, sans-serif; font-size: .95rem; }
+footer a, footer button.link { color: var(--muted); }
+button.link { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }

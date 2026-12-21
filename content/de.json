@@ -1,0 +1,35 @@
+{
+  "position": "Postdoc · Institut für Beispielwissenschaft · Universität Beispielstadt",
+  "description": "Persönliche Website von Dr. Vorname Nachname: Forschung zu Thema A und Thema B, Publikationen, Vorträge und Kontakt.",
+  "about": "Ich forsche zu Thema A und Thema B. Mich interessiert vor allem, wie … (zwei bis drei Sätze, die deine Arbeit allgemein verständlich beschreiben).\n\nDavor war ich an der … und habe an der … promoviert.",
+  "news": [
+    {
+      "show": true,
+      "date": "Dezember 2026",
+      "text": "Neuer Artikel in der Zeitschrift XY erschienen.",
+      "url": ""
+    },
+    {
+      "show": true,
+      "date": "Oktober 2026",
+      "text": "Vortrag auf der Konferenz XY in Hamburg.",
+      "url": ""
+    }
+  ],
+  "projects": [
+    {
+      "show": true,
+      "title": "Projekt 1 – Kurzer Titel",
+      "text": "Ein bis zwei Sätze zum Projekt.",
+      "note": "Gefördert durch die DFG, 2024–2027"
+    },
+    {
+      "show": true,
+      "title": "Projekt 2 – Kurzer Titel",
+      "text": "Ein bis zwei Sätze zum Projekt.",
+      "note": ""
+    }
+  ],
+  "impressum": "## Angaben gemäß § 5 DDG\nVorname Nachname\nStraße Hausnummer\nPLZ Ort\nDeutschland\n\n## Kontakt\nE-Mail: vorname.nachname@uni-beispiel.de\nTelefon: +49 …\n\n## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV\nVorname Nachname, Anschrift wie oben\n\n## Haftung für Links\nDiese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.",
+  "privacy": "## Verantwortlicher\nVorname Nachname\nStraße Hausnummer, PLZ Ort\nE-Mail: vorname.nachname@uni-beispiel.de\n\n## Allgemeines\nDiese Website verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge und lädt keine Schriften oder Inhalte von fremden Servern. Ich verarbeite personenbezogene Daten nur, soweit dies für den Betrieb der Website technisch nötig ist oder Sie mir freiwillig schreiben.\n\n## Hosting\nDiese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Abrufs und Angaben zu Ihrem Browser, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert, das die Übermittlung in die USA absichert. Weitere Informationen: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement\n\n## Kontakt per E-Mail\nWenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Die Daten lösche ich, sobald sie dafür nicht mehr benötigt werden und keine Aufbewahrungspflichten bestehen.\n\n## Ihre Rechte\nSie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, etwa bei der Behörde Ihres Wohnorts oder der für mich zuständigen Landesbehörde.\n\nStand: Dezember 2026"
+}

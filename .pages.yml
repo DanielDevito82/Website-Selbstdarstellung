@@ -1,0 +1,132 @@
+# Einstellungen für die Admin-Konsole (Pages CMS, https://app.pagescms.org)
+media:
+  input: images
+  output: images
+
+content:
+  - name: settings
+    label: "1 · Allgemein & Ein/Aus-Schalter"
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: photo, label: "Porträtfoto (quadratisch am schönsten)", type: image }
+      - { name: english, label: "Englische Version anbieten", type: boolean }
+      - name: sections
+        label: "Bereiche ein- und ausschalten"
+        type: object
+        fields:
+          - { name: about, label: Über mich, type: boolean }
+          - { name: news, label: Aktuelles, type: boolean }
+          - { name: research, label: Forschung, type: boolean }
+          - { name: publications, label: Publikationen, type: boolean }
+          - { name: talks, label: Vorträge, type: boolean }
+          - { name: profiles, label: "Profile (ORCID, Scholar …)", type: boolean }
+          - { name: contact, label: Kontakt, type: boolean }
+          - { name: impressum, label: "Impressum (Link im Fuß)", type: boolean }
+          - { name: privacy, label: "Datenschutz (Link im Fuß)", type: boolean }
+      - name: contact
+        label: Kontakt
+        type: object
+        fields:
+          - { name: email, label: "E-Mail (wird erst nach Klick angezeigt, Schutz vor Spam)", type: string }
+          - { name: address, label: Büroadresse, type: string }
+      - name: profiles
+        label: "Wissenschaftliche Profile (leere Felder werden nicht angezeigt)"
+        type: object
+        fields:
+          - { name: orcid, label: ORCID (Link), type: string }
+          - { name: scholar, label: Google Scholar (Link), type: string }
+          - { name: researchgate, label: ResearchGate (Link), type: string }
+          - { name: institute, label: Institutsseite (Link), type: string }
+          - { name: institute_name, label: "Name des Instituts (Linktext)", type: string }
+          - { name: github, label: GitHub (Link), type: string }
+          - { name: linkedin, label: LinkedIn (Link), type: string }
+      - name: publications
+        label: "Publikationen (oberste wird zuerst angezeigt)"
+        type: object
+        list: true
+        fields:
+          - { name: show, label: Anzeigen, type: boolean, default: true }
+          - { name: authors, label: "Autor:innen", type: string }
+          - { name: year, label: Jahr, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: url, label: "Link (DOI oder PDF)", type: string }
+          - { name: journal, label: "Zeitschrift / Buch", type: string }
+          - { name: details, label: "Band, Heft, Seiten", type: string }
+      - name: talks
+        label: Vorträge
+        type: object
+        list: true
+        fields:
+          - { name: show, label: Anzeigen, type: boolean, default: true }
+          - { name: title, label: Titel, type: string }
+          - { name: place, label: "Veranstaltung, Ort", type: string }
+          - { name: date, label: Datum, type: string }
+      - name: seo
+        label: "Suchmaschinen & geteilte Links"
+        type: object
+        fields:
+          - { name: site_url, label: "Adresse der Website (z. B. https://vorname-nachname.de)", type: string }
+          - { name: share_image, label: "Vorschaubild für geteilte Links (ideal 1200 × 630 px, sonst wird das Porträt genommen)", type: image }
+
+  - name: de
+    label: "2 · Texte Deutsch"
+    type: file
+    path: content/de.json
+    format: json
+    fields:
+      - { name: position, label: "Position · Institut · Universität", type: string }
+      - { name: description, label: "Kurzbeschreibung für Google und geteilte Links (1–2 Sätze)", type: text }
+      - { name: about, label: Über mich, type: text, description: "Absätze durch eine Leerzeile trennen." }
+      - name: news
+        label: Aktuelles (oberster Eintrag wird zuerst angezeigt)
+        type: object
+        list: true
+        fields:
+          - { name: show, label: Anzeigen, type: boolean, default: true }
+          - { name: date, label: Datum, type: string }
+          - { name: text, label: Meldung, type: text }
+          - { name: url, label: Link (optional), type: string }
+      - name: projects
+        label: Forschungsprojekte
+        type: object
+        list: true
+        fields:
+          - { name: show, label: Anzeigen, type: boolean, default: true }
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Beschreibung, type: text }
+          - { name: note, label: "Zusatz (z. B. Förderung, Laufzeit)", type: string }
+      - { name: impressum, label: Impressum, type: text, description: "Zeilen, die mit ## beginnen, werden Zwischenüberschriften. Absätze durch eine Leerzeile trennen." }
+      - { name: privacy, label: Datenschutzerklärung, type: text, description: "Zeilen, die mit ## beginnen, werden Zwischenüberschriften. Absätze durch eine Leerzeile trennen." }
+
+  - name: en
+    label: "3 · Texts English"
+    type: file
+    path: content/en.json
+    format: json
+    fields:
+      - { name: position, label: "Position · Institut · Universität", type: string }
+      - { name: description, label: "Kurzbeschreibung für Google und geteilte Links (1–2 Sätze)", type: text }
+      - { name: about, label: Über mich, type: text, description: "Absätze durch eine Leerzeile trennen." }
+      - name: news
+        label: Aktuelles (oberster Eintrag wird zuerst angezeigt)
+        type: object
+        list: true
+        fields:
+          - { name: show, label: Anzeigen, type: boolean, default: true }
+          - { name: date, label: Datum, type: string }
+          - { name: text, label: Meldung, type: text }
+          - { name: url, label: Link (optional), type: string }
+      - name: projects
+        label: Forschungsprojekte
+        type: object
+        list: true
+        fields:
+          - { name: show, label: Anzeigen, type: boolean, default: true }
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Beschreibung, type: text }
+          - { name: note, label: "Zusatz (z. B. Förderung, Laufzeit)", type: string }
+      - { name: impressum, label: Impressum, type: text, description: "Zeilen, die mit ## beginnen, werden Zwischenüberschriften. Absätze durch eine Leerzeile trennen." }
+      - { name: privacy, label: Datenschutzerklärung, type: text, description: "Zeilen, die mit ## beginnen, werden Zwischenüberschriften. Absätze durch eine Leerzeile trennen." }

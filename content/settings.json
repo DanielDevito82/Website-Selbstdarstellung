@@ -1,0 +1,67 @@
+{
+  "name": "Dr. Vorname Nachname",
+  "photo": "",
+  "english": true,
+  "sections": {
+    "about": true,
+    "news": true,
+    "research": true,
+    "publications": true,
+    "talks": true,
+    "profiles": false,
+    "contact": true,
+    "impressum": true,
+    "privacy": true
+  },
+  "contact": {
+    "email": "vorname.nachname@uni-beispiel.de",
+    "address": "Musterstraße 1, 10115 Berlin"
+  },
+  "profiles": {
+    "orcid": "",
+    "scholar": "",
+    "researchgate": "",
+    "institute": "",
+    "institute_name": "",
+    "github": "",
+    "linkedin": ""
+  },
+  "publications": [
+    {
+      "show": true,
+      "authors": "Nachname, V., Koautor, K.",
+      "year": "2026",
+      "title": "Titel des Artikels",
+      "url": "",
+      "journal": "Zeitschrift",
+      "details": "12(3), 45–67"
+    },
+    {
+      "show": true,
+      "authors": "Nachname, V.",
+      "year": "2025",
+      "title": "Titel des Artikels",
+      "url": "",
+      "journal": "Zeitschrift",
+      "details": "8, 101–120"
+    }
+  ],
+  "talks": [
+    {
+      "show": true,
+      "title": "Titel des Vortrags",
+      "place": "Konferenz XY, Hamburg",
+      "date": "Okt. 2026"
+    },
+    {
+      "show": true,
+      "title": "Titel des Vortrags",
+      "place": "Workshop YZ, München",
+      "date": "Mai 2026"
+    }
+  ],
+  "seo": {
+    "site_url": "",
+    "share_image": ""
+  }
+}
