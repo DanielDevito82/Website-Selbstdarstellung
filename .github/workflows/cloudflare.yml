@@ -1,0 +1,49 @@
+# Veröffentlicht die Website bei jeder Änderung (z. B. aus der Admin-Konsole) bei Cloudflare.
+# Benötigt zwei Secrets im Repository (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  und  CLOUDFLARE_ACCOUNT_ID
+name: Bei Cloudflare veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "cloudflare"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Prüfen, ob Cloudflare eingerichtet ist
+        id: check
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare-Secrets fehlen noch – Veröffentlichung wird übersprungen."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Eigener Checkout statt actions/checkout, weil dieses Repository das
+      # SHA-256-Format nutzt, das actions/checkout nicht abrufen kann.
+      - name: Dateien holen
+        if: steps.check.outputs.ready == 'true'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - name: Seite bauen
+        if: steps.check.outputs.ready == 'true'
+        run: node build.mjs
+      - name: Veröffentlichen
+        if: steps.check.outputs.ready == 'true'
+        run: npx --yes wrangler@4 deploy

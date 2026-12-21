@@ -1,0 +1,9 @@
+// Einstellungen für das Hosting bei Cloudflare (Workers mit statischen Dateien).
+// Die Website wird mit "node build.mjs" in den Ordner _site gebaut und von dort ausgeliefert.
+{
+  "name": "website-selbstdarstellung",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./_site"
+  }
+}

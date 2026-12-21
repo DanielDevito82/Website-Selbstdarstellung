@@ -17,13 +17,20 @@ Jeder einzelne Eintrag (Publikation, Vortrag, Meldung, Projekt) hat zusätzlich 
 
 **Beispiel Profile:** Der Bereich „Profile“ ist jetzt ausgeschaltet. Sobald du Links hast, trägst du sie unter *Wissenschaftliche Profile* ein und setzt bei *Bereiche ein- und ausschalten* den Haken bei *Profile*. Leere Felder werden nie angezeigt.
 
-## Einmalig einrichten (ca. 15 Minuten)
+## Hosting bei Cloudflare (einmalig einrichten, ca. 10 Minuten)
 
-1. **GitHub-Konto anlegen** auf [github.com](https://github.com) (kostenlos).
-2. **Neues Repository anlegen**, z. B. `website`, und den Inhalt der ZIP-Datei hochladen („Add file“ → „Upload files“). Wichtig: Die Ordner `.github` und die Datei `.pages.yml` müssen mit hoch. Am einfachsten ziehst du den ganzen entpackten Ordnerinhalt ins Upload-Fenster.
-3. **Veröffentlichen einschalten:** Im Repository *Settings → Pages*, bei „Source“ **GitHub Actions** wählen. Danach wird die Website bei jeder Änderung automatisch neu veröffentlicht, nach etwa einer Minute ist sie unter `https://DEIN-NAME.github.io/website/` erreichbar.
-4. **Admin-Konsole verbinden:** Auf [app.pagescms.org](https://app.pagescms.org) mit GitHub anmelden, Pages CMS für dein Repository erlauben und das Repository öffnen.
-5. **Website-Adresse eintragen:** In der Konsole unter *Suchmaschinen & geteilte Links* die Adresse deiner Website eintragen. Damit funktionieren Vorschaubilder beim Teilen, die Sitemap für Google und die Verknüpfung deiner Profile.
+Die Website liegt auf GitHub und wird bei jeder Änderung automatisch bei Cloudflare veröffentlicht. Dafür braucht GitHub einmalig zwei Zugangsdaten von Cloudflare:
+
+1. **API-Token erstellen:** Im Cloudflare-Dashboard oben rechts auf dein Profil → *My Profile* → *API Tokens* → *Create Token* → Vorlage **„Edit Cloudflare Workers“** → *Use template* → *Continue to summary* → *Create Token*. Den angezeigten Token kopieren (er wird nur einmal angezeigt).
+2. **Account-ID kopieren:** Im Dashboard auf *Workers & Pages*. Rechts steht die **Account ID**.
+3. **Beides in GitHub hinterlegen:** Im Repository *Settings → Secrets and variables → Actions → New repository secret*:
+   - Name `CLOUDFLARE_API_TOKEN`, Wert: der Token
+   - Name `CLOUDFLARE_ACCOUNT_ID`, Wert: die Account-ID
+4. **Erste Veröffentlichung:** Reiter *Actions* → „Bei Cloudflare veröffentlichen“ → *Run workflow*. Danach ist die Seite unter `https://website-selbstdarstellung.<dein-name>.workers.dev` erreichbar (die genaue Adresse steht im Cloudflare-Dashboard unter *Workers & Pages*).
+5. **Eigene Domain:** In Cloudflare unter *Workers & Pages* → `website-selbstdarstellung` → *Settings* → *Domains & Routes* → *Add* → *Custom domain*. Liegt die Domain schon bei Cloudflare, geht das mit einem Klick.
+6. **Adresse in der Konsole eintragen:** Unter *Suchmaschinen & geteilte Links* die endgültige Adresse eintragen (Vorschaubilder, Sitemap).
+
+**Admin-Konsole:** Auf [app.pagescms.org](https://app.pagescms.org) mit GitHub anmelden und das Repository öffnen. Jede gespeicherte Änderung landet automatisch bei Cloudflare.
 
 ## Im Alltag
 
@@ -50,10 +57,6 @@ Leere Felder bedeuten: Standardwert.
 - **Spamschutz:** Die E-Mail-Adresse steht nicht im Quelltext der Seite und erscheint erst, wenn jemand auf „E-Mail-Adresse anzeigen“ klickt.
 - **Sprache:** Die Website ist ausschließlich auf Englisch.
 - **Suchmaschinen:** Beim Veröffentlichen werden Seitentitel, Beschreibung, Vorschaubild für geteilte Links (LinkedIn, Mastodon, WhatsApp …), strukturierte Personendaten für Google, `sitemap.xml` und `robots.txt` erzeugt.
-
-## Eigene Domain
-
-Domain (z. B. `vorname-nachname.de`) bei einem Anbieter kaufen, dann in GitHub unter *Settings → Pages → Custom domain* eintragen und den DNS-Anweisungen von GitHub folgen. Danach die neue Adresse auch in der Konsole unter *Suchmaschinen & geteilte Links* eintragen.
 
 ## Impressum und Datenschutz
 

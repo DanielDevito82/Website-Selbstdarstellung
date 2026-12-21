@@ -1,4 +1,4 @@
-// Wird automatisch von GitHub beim Veröffentlichen ausgeführt (siehe .github/workflows/deploy.yml).
+// Wird automatisch beim Veröffentlichen ausgeführt (siehe .github/workflows/cloudflare.yml).
 // Schreibt Titel, Beschreibung und Vorschaubild für Google und geteilte Links in die Seiten
 // und erstellt sitemap.xml und robots.txt. Ergebnis landet im Ordner _site.
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
