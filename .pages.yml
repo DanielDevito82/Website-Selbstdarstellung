@@ -12,7 +12,6 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: photo, label: "Porträtfoto (quadratisch am schönsten)", type: image }
-      - { name: german, label: "Deutsche Version anbieten (Englisch ist Standard)", type: boolean }
       - name: sections
         label: "Bereiche ein- und ausschalten"
         type: object
@@ -64,6 +63,67 @@ content:
           - { name: title, label: Titel, type: string }
           - { name: place, label: "Veranstaltung, Ort", type: string }
           - { name: date, label: Datum, type: string }
+      - name: design
+        label: "Design (Farben, Schriften, Größen)"
+        type: object
+        fields:
+          - name: light
+            label: "Farben – heller Modus (z. B. #1a1a1a)"
+            type: object
+            fields:
+              - { name: text, label: Text, type: string }
+              - { name: muted, label: "Nebentext (Untertitel, Datum, Bereichsüberschriften)", type: string }
+              - { name: bg, label: Hintergrund, type: string }
+              - { name: link, label: Links, type: string }
+              - { name: line, label: "Trennlinien und Foto-Platzhalter", type: string }
+          - { name: dark_mode, label: "Dunklen Modus anbieten (folgt der Einstellung des Geräts)", type: boolean }
+          - name: dark
+            label: "Farben – dunkler Modus"
+            type: object
+            fields:
+              - { name: text, label: Text, type: string }
+              - { name: muted, label: Nebentext, type: string }
+              - { name: bg, label: Hintergrund, type: string }
+              - { name: link, label: Links, type: string }
+              - { name: line, label: Trennlinien, type: string }
+          - name: font_body
+            label: Schrift für Fließtext und Name
+            type: select
+            options:
+              values:
+                - { value: serif, label: "Serif klassisch (Georgia)" }
+                - { value: serif-modern, label: "Serif modern (Charter / Cambria)" }
+                - { value: sans, label: "Sans modern (Systemschrift)" }
+                - { value: sans-classic, label: "Sans klassisch (Helvetica / Arial)" }
+                - { value: humanist, label: "Sans humanistisch (Gill Sans / Calibri)" }
+                - { value: mono, label: "Schreibmaschine (Monospace)" }
+          - name: font_ui
+            label: "Schrift für Menü, Bereichsüberschriften und Fußzeile"
+            type: select
+            options:
+              values:
+                - { value: serif, label: "Serif klassisch (Georgia)" }
+                - { value: serif-modern, label: "Serif modern (Charter / Cambria)" }
+                - { value: sans, label: "Sans modern (Systemschrift)" }
+                - { value: sans-classic, label: "Sans klassisch (Helvetica / Arial)" }
+                - { value: humanist, label: "Sans humanistisch (Gill Sans / Calibri)" }
+                - { value: mono, label: "Schreibmaschine (Monospace)" }
+          - { name: headings_uppercase, label: "Bereichsüberschriften in GROSSBUCHSTABEN", type: boolean }
+          - { name: font_size, label: "Schriftgröße in Pixel (Standard 18)", type: number }
+          - { name: width, label: "Maximale Textbreite in Pixel (Standard 672)", type: number }
+          - name: photo_shape
+            label: Form des Porträtfotos
+            type: select
+            options:
+              values:
+                - { value: round, label: Rund }
+                - { value: rounded, label: "Abgerundete Ecken" }
+                - { value: square, label: Eckig }
+          - { name: photo_size, label: "Fotogröße in Pixel (Standard 120)", type: number }
+          - name: custom_css
+            label: "Eigenes CSS (für Fortgeschrittene, wird zuletzt angewendet)"
+            type: code
+            options: { language: css }
       - name: seo
         label: "Suchmaschinen & geteilte Links"
         type: object
@@ -72,7 +132,7 @@ content:
           - { name: share_image, label: "Vorschaubild für geteilte Links (ideal 1200 × 630 px, sonst wird das Porträt genommen)", type: image }
 
   - name: en
-    label: "2 · Texts English (Standard)"
+    label: "2 · Texte (Englisch)"
     type: file
     path: content/en.json
     format: json
@@ -123,54 +183,3 @@ content:
       - { name: impressum, label: Impressum, type: rich-text, options: { format: html } }
       - { name: privacy, label: Datenschutzerklärung, type: rich-text, options: { format: html } }
 
-  - name: de
-    label: "3 · Texte Deutsch"
-    type: file
-    path: content/de.json
-    format: json
-    fields:
-      - { name: position, label: "Position · Institut · Universität", type: string }
-      - { name: description, label: "Kurzbeschreibung für Google und geteilte Links (1–2 Sätze)", type: text }
-      - { name: about, label: Über mich, type: rich-text, options: { format: html } }
-      - name: news
-        label: Aktuelles (oberster Eintrag wird zuerst angezeigt)
-        type: object
-        list: true
-        fields:
-          - { name: show, label: Anzeigen, type: boolean, default: true }
-          - { name: date, label: Datum, type: string }
-          - { name: text, label: Meldung, type: rich-text, options: { format: html } }
-          - { name: url, label: Link (optional), type: string }
-      - name: projects
-        label: Forschungsprojekte
-        type: object
-        list: true
-        fields:
-          - { name: show, label: Anzeigen, type: boolean, default: true }
-          - { name: title, label: Titel, type: string }
-          - { name: text, label: Beschreibung, type: rich-text, options: { format: html } }
-          - { name: note, label: "Zusatz (z. B. Förderung, Laufzeit)", type: string }
-      - name: custom
-        label: "Eigene Bereiche (erscheinen mit Überschrift und Link im Menü oben)"
-        type: object
-        list: true
-        fields:
-          - { name: show, label: Anzeigen, type: boolean, default: true }
-          - { name: title, label: "Überschrift (wird auch der Menü-Link)", type: string, required: true }
-          - name: position
-            label: Stelle auf der Seite
-            type: select
-            default: talks
-            options:
-              values:
-                - { value: start, label: "Ganz oben" }
-                - { value: about, label: "Nach „Über mich“" }
-                - { value: news, label: "Nach „Aktuelles“" }
-                - { value: research, label: "Nach „Forschung“" }
-                - { value: publications, label: "Nach „Publikationen“" }
-                - { value: talks, label: "Nach „Vorträge“" }
-                - { value: profiles, label: "Nach „Profile“" }
-                - { value: contact, label: "Ganz unten (nach „Kontakt“)" }
-          - { name: content, label: Inhalt, type: rich-text, options: { format: html } }
-      - { name: impressum, label: Impressum, type: rich-text, options: { format: html } }
-      - { name: privacy, label: Datenschutzerklärung, type: rich-text, options: { format: html } }

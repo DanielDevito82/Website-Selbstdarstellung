@@ -95,12 +95,6 @@
   const app = document.getElementById('app');
   let S, L = {}, lang = 'en';
 
-  function pickLang() {
-    // Englisch ist Standard. Deutsch nur, wenn eingeschaltet (auf Impressum/Datenschutz immer)
-    // und die Person es zuvor ausgewählt hat.
-    return store.get('lang') === 'de' && germanAvailable() ? 'de' : 'en';
-  }
-
   function setMeta(name, content) {
     let m = document.querySelector(`meta[name="${name}"]`);
     if (!m) { m = document.createElement('meta'); m.name = name; document.head.appendChild(m); }
@@ -156,12 +150,6 @@
     return `<header>${img}<div><h1>${esc(S.name)}</h1><p>${esc(L.position)}</p></div></header>`;
   }
 
-  function germanAvailable() { return S.german !== false || page !== 'index'; }
-
-  function topBar() {
-    return germanAvailable() ? `<div class="top"><button class="lang" id="lang" type="button" lang="${UI[lang].otherLang}">${UI[lang].other}</button></div>` : '';
-  }
-
   function footer() {
     const sec = S.sections || {};
     const parts = [`© ${new Date().getFullYear()} ${esc(S.name)}`];
@@ -199,7 +187,7 @@
     built.push(...custom.filter(c => c.pos !== 'start' && !order.includes(c.pos)).map(c => [c.id, c.title, c.html]));
 
     const nav = built.map(([id, title]) => `<a href="#${esc(id)}">${esc(title)}</a>`).join('');
-    app.innerHTML = topBar() + header() + (nav ? `<nav>${nav}</nav>` : '') +
+    app.innerHTML = header() + (nav ? `<nav>${nav}</nav>` : '') +
       built.map(([id, title, html]) => `<section id="${esc(id)}"><h2>${esc(title)}</h2>${html}</section>`).join('') +
       footer();
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
@@ -213,7 +201,7 @@
   function renderLegal() {
     const key = page === 'impressum' ? 'impressum' : 'privacy';
     const text = page === 'impressum' ? L.impressum : L.privacy;
-    app.innerHTML = topBar() + `<p class="back"><a href="index.html">${UI[lang].back}</a></p>` +
+    app.innerHTML = `<p class="back"><a href="index.html">${UI[lang].back}</a></p>` +
       `<article class="legal"><h1>${UI[lang][key]}</h1>${rich(text)}</article>` + footer();
   }
 
@@ -224,22 +212,46 @@
     setMeta('description', L.description);
     page === 'index' ? renderHome() : renderLegal();
     externalLinks();
-    const b = document.getElementById('lang');
-    if (b) b.onclick = () => { lang = UI[lang].otherLang; store.set('lang', lang); load(); };
   }
 
-  function load() {
-    const get = n => fetch(`content/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r; return r.json(); });
-    (S ? Promise.resolve(S) : get('settings')).then(s => {
-      S = s;
-      if (!lang || (lang === 'de' && !germanAvailable())) lang = 'en';
-      return get(lang === 'en' ? 'en' : 'de');
-    }).then(d => { L = d || {}; render(); })
-      .catch(() => { app.innerHTML = `<p>${UI[lang].error}</p>`; });
+  // Design aus der Admin-Konsole (Bereich „Design“) als CSS-Variablen anwenden
+  const FONTS = {
+    'serif': 'Georgia, "Times New Roman", serif',
+    'serif-modern': 'Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif',
+    'sans': 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    'sans-classic': '"Helvetica Neue", Helvetica, Arial, sans-serif',
+    'humanist': 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif',
+    'mono': 'ui-monospace, "Cascadia Code", Menlo, Consolas, monospace'
+  };
+  const color = c => /^(#[0-9a-f]{3,8}|[a-z]{3,20}|(rgb|hsl)a?\([\d\s.,%\/]+\))$/i.test((c || '').trim()) ? c.trim() : '';
+  const num = (v, min, max) => { v = parseFloat(v); return isFinite(v) && v >= min && v <= max ? v : null; };
+  function applyDesign(D) {
+    if (!D) return;
+    const vars = c => ['text', 'muted', 'bg', 'link', 'line'].map(k => color(c?.[k]) ? `--${k}:${color(c[k])};` : '').join('');
+    const light = vars(D.light), dark = D.dark_mode === false ? light : vars(D.dark);
+    const v = [];
+    if (FONTS[D.font_body]) v.push(`--font-body:${FONTS[D.font_body]}`);
+    if (FONTS[D.font_ui]) v.push(`--font-ui:${FONTS[D.font_ui]}`);
+    const size = num(D.font_size, 12, 28); if (size) v.push(`--size:${size / 16}rem`);
+    const width = num(D.width, 480, 1400); if (width) v.push(`--width:${width}px`);
+    const photo = num(D.photo_size, 48, 320); if (photo) v.push(`--photo:${photo}px`);
+    const shape = { round: '50%', rounded: '16px', square: '0' }[D.photo_shape]; if (shape) v.push(`--photo-radius:${shape}`);
+    if (D.headings_uppercase === false) v.push('--h2-transform:none', '--h2-spacing:0');
+    let css = `:root{${light}${v.join(';')}}` +
+      `@media (prefers-color-scheme: dark){:root:not([data-theme=light]){${dark}}}` +
+      `:root[data-theme=dark]{${dark}}` +
+      (D.dark_mode === false ? ':root{color-scheme:light}' : '') +
+      (typeof D.custom_css === 'string' ? '\n' + D.custom_css : '');
+    let el = document.getElementById('design');
+    if (!el) { el = document.createElement('style'); el.id = 'design'; document.head.appendChild(el); }
+    el.textContent = css;
   }
 
-  // Start: erst Einstellungen laden, dann Sprache wählen
-  fetch('content/settings.json', { cache: 'no-cache' }).then(r => r.json()).then(s => {
-    S = s; lang = pickLang(); load();
+  // Start: Einstellungen und Texte laden, dann Seite aufbauen
+  const get = n => fetch(`content/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r; return r.json(); });
+  Promise.all([get('settings'), get('en')]).then(([s, d]) => {
+    S = s || {}; L = d || {};
+    applyDesign(S.design);
+    render();
   }).catch(() => { app.innerHTML = `<p>${UI.en.error}</p>`; });
 }

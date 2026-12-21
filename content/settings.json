@@ -1,6 +1,5 @@
 {
   "name": "Dr. Jeehye Kim",
-  "german": true,
   "sections": {
     "about": true,
     "news": true,
@@ -47,5 +46,30 @@
       "place": "Workshop YZ, München",
       "date": "Mai 2026"
     }
-  ]
+  ],
+  "design": {
+    "light": {
+      "text": "#1a1a1a",
+      "muted": "#666666",
+      "bg": "#fdfdfb",
+      "link": "#1f4e8c",
+      "line": "#e3e3e0"
+    },
+    "dark_mode": true,
+    "dark": {
+      "text": "#e8e8e6",
+      "muted": "#a0a09c",
+      "bg": "#161616",
+      "link": "#8fb4ff",
+      "line": "#333333"
+    },
+    "font_body": "serif",
+    "font_ui": "sans",
+    "headings_uppercase": true,
+    "font_size": 18,
+    "width": 672,
+    "photo_shape": "round",
+    "photo_size": 120,
+    "custom_css": ""
+  }
 }
