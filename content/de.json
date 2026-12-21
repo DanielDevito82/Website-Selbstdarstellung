@@ -12,6 +12,10 @@
       "show": true,
       "date": "Oktober 2026",
       "text": "<p>Vortrag auf der Konferenz XY in Hamburg.</p>"
+    },
+    {
+      "show": true,
+      "text": "\n| fsgf |  |  |\n| ---- | --- | --- |\n|  | gfg |  |\n| gff |  |  |\n\n> fdgdf\n\n# fggfdg"
     }
   ],
   "projects": [
