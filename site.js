@@ -44,7 +44,7 @@
     (m, url, www, mail) => url ? `<a href="${url}">${url}</a>` : www ? `<a href="https://${www}">${www}</a>` : `<a href="mailto:${mail}">${mail}</a>`);
 
   // Formatierter Text aus dem Editor der Admin-Konsole: nur sichere Elemente bleiben erhalten
-  const ALLOWED = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'S', 'DEL', 'A', 'UL', 'OL', 'LI', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'SMALL', 'SUB', 'SUP', 'CODE', 'HR', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD']);
+  const ALLOWED = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'S', 'DEL', 'A', 'UL', 'OL', 'LI', 'H1', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'SMALL', 'SUB', 'SUP', 'CODE', 'HR', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD']);
   function clean(html) {
     const t = document.createElement('template');
     t.innerHTML = html;

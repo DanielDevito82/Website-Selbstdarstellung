@@ -79,7 +79,7 @@ content:
     fields:
       - { name: position, label: "Position · Institut · Universität", type: string }
       - { name: description, label: "Kurzbeschreibung für Google und geteilte Links (1–2 Sätze)", type: text }
-      - { name: about, label: Über mich, type: rich-text }
+      - { name: about, label: Über mich, type: rich-text, options: { format: html } }
       - name: news
         label: Aktuelles (oberster Eintrag wird zuerst angezeigt)
         type: object
@@ -87,7 +87,7 @@ content:
         fields:
           - { name: show, label: Anzeigen, type: boolean, default: true }
           - { name: date, label: Datum, type: string }
-          - { name: text, label: Meldung, type: rich-text }
+          - { name: text, label: Meldung, type: rich-text, options: { format: html } }
           - { name: url, label: Link (optional), type: string }
       - name: projects
         label: Forschungsprojekte
@@ -96,10 +96,10 @@ content:
         fields:
           - { name: show, label: Anzeigen, type: boolean, default: true }
           - { name: title, label: Titel, type: string }
-          - { name: text, label: Beschreibung, type: rich-text }
+          - { name: text, label: Beschreibung, type: rich-text, options: { format: html } }
           - { name: note, label: "Zusatz (z. B. Förderung, Laufzeit)", type: string }
-      - { name: impressum, label: Impressum, type: rich-text }
-      - { name: privacy, label: Datenschutzerklärung, type: rich-text }
+      - { name: impressum, label: Impressum, type: rich-text, options: { format: html } }
+      - { name: privacy, label: Datenschutzerklärung, type: rich-text, options: { format: html } }
 
   - name: en
     label: "3 · Texts English"
@@ -109,7 +109,7 @@ content:
     fields:
       - { name: position, label: "Position · Institut · Universität", type: string }
       - { name: description, label: "Kurzbeschreibung für Google und geteilte Links (1–2 Sätze)", type: text }
-      - { name: about, label: Über mich, type: rich-text }
+      - { name: about, label: Über mich, type: rich-text, options: { format: html } }
       - name: news
         label: Aktuelles (oberster Eintrag wird zuerst angezeigt)
         type: object
@@ -117,7 +117,7 @@ content:
         fields:
           - { name: show, label: Anzeigen, type: boolean, default: true }
           - { name: date, label: Datum, type: string }
-          - { name: text, label: Meldung, type: rich-text }
+          - { name: text, label: Meldung, type: rich-text, options: { format: html } }
           - { name: url, label: Link (optional), type: string }
       - name: projects
         label: Forschungsprojekte
@@ -126,7 +126,7 @@ content:
         fields:
           - { name: show, label: Anzeigen, type: boolean, default: true }
           - { name: title, label: Titel, type: string }
-          - { name: text, label: Beschreibung, type: rich-text }
+          - { name: text, label: Beschreibung, type: rich-text, options: { format: html } }
           - { name: note, label: "Zusatz (z. B. Förderung, Laufzeit)", type: string }
-      - { name: impressum, label: Impressum, type: rich-text }
-      - { name: privacy, label: Datenschutzerklärung, type: rich-text }
+      - { name: impressum, label: Impressum, type: rich-text, options: { format: html } }
+      - { name: privacy, label: Datenschutzerklärung, type: rich-text, options: { format: html } }
