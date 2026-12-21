@@ -5,7 +5,7 @@
     "about": true,
     "news": true,
     "research": true,
-    "publications": true,
+    "publications": false,
     "talks": true,
     "profiles": false,
     "contact": true,
