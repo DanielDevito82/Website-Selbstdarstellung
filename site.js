@@ -170,14 +170,39 @@
     return `<footer>${parts.join(' · ')}</footer>`;
   }
 
+  // Aus einer Überschrift eine Sprungmarke machen, z. B. "Lehre & Betreuung" -> "lehre-betreuung"
+  const slug = t => String(t || '').toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
   function renderHome() {
     const sec = S.sections || {};
-    const built = SECTIONS.filter(([k]) => sec[k] !== false)
-      .map(([k, label, fn]) => [k, label, fn(L)]).filter(x => x[2]);
-    const nav = built.map(([k, label]) => `<a href="#${k}">${UI[lang][label]}</a>`).join('');
+    // Fest eingebaute Bereiche: [id, Überschrift, HTML]
+    const fixed = SECTIONS.filter(([k]) => sec[k] !== false)
+      .map(([k, label, fn]) => [k, UI[lang][label], fn(L)]).filter(x => x[2]);
+    // Eigene Bereiche aus der Admin-Konsole, an der gewählten Stelle einsortiert
+    const used = new Set(SECTIONS.map(x => x[0]).concat(['app', 'mail', 'show-mail', 'lang', 'foto']));
+    const custom = (L.custom || []).filter(c => on(c) && (c.title || '').trim()).map(c => {
+      let id = slug(c.title) || 'bereich', n = 2;
+      while (used.has(id)) id = `${slug(c.title) || 'bereich'}-${n++}`;
+      used.add(id);
+      return { id, title: c.title.trim(), html: rich(c.content), pos: c.position || 'talks' };
+    });
+    const order = SECTIONS.map(x => x[0]);
+    const after = key => custom.filter(c => c.pos === key).map(c => [c.id, c.title, c.html]);
+    const built = [...after('start')];
+    for (const key of order) {
+      built.push(...fixed.filter(f => f[0] === key));
+      built.push(...after(key));
+    }
+    built.push(...custom.filter(c => c.pos !== 'start' && !order.includes(c.pos)).map(c => [c.id, c.title, c.html]));
+
+    const nav = built.map(([id, title]) => `<a href="#${esc(id)}">${esc(title)}</a>`).join('');
     app.innerHTML = topBar() + header() + (nav ? `<nav>${nav}</nav>` : '') +
-      built.map(([k, label, html]) => `<section id="${k}"><h2>${UI[lang][label]}</h2>${html}</section>`).join('') +
+      built.map(([id, title, html]) => `<section id="${esc(id)}"><h2>${esc(title)}</h2>${html}</section>`).join('') +
       footer();
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     const b = document.getElementById('show-mail');
     if (b) b.onclick = () => {
       const e = S.contact.email;

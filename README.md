@@ -14,6 +14,8 @@ Die längeren Texte (Über mich, Aktuelles, Projektbeschreibungen, Impressum, Da
 
 Jeder einzelne Eintrag (Publikation, Vortrag, Meldung, Projekt) hat zusätzlich einen Schalter **Anzeigen**, mit dem du ihn ausblenden kannst, ohne ihn zu löschen.
 
+**Eigene Bereiche:** In *2 · Texts English* und *3 · Texte Deutsch* gibt es unter *Eigene Bereiche* „Hinzufügen“. Du gibst eine Überschrift ein, wählst die Stelle auf der Seite und schreibst den Inhalt mit dem Editor. Der Bereich sieht aus wie die anderen und bekommt automatisch einen Link im Menü oben. Ein ausgeschaltetes Beispiel („Teaching“ / „Lehre“) ist schon angelegt.
+
 **Beispiel Profile:** Der Bereich „Profile“ ist jetzt ausgeschaltet. Sobald du Links hast, trägst du sie unter *Wissenschaftliche Profile* ein und setzt bei *Bereiche ein- und ausschalten* den Haken bei *Profile*. Leere Felder werden nie angezeigt.
 
 ## Einmalig einrichten (ca. 15 Minuten)
