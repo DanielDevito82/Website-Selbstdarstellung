@@ -225,10 +225,37 @@
   };
   const color = c => /^(#[0-9a-f]{3,8}|[a-z]{3,20}|(rgb|hsl)a?\([\d\s.,%\/]+\))$/i.test((c || '').trim()) ? c.trim() : '';
   const num = (v, min, max) => { v = parseFloat(v); return isFinite(v) && v >= min && v <= max ? v : null; };
+  // Farbschemata: [Text, Nebentext, Hintergrund, Links, Linien] für hell und dunkel
+  const THEMES = {
+    classic:  { light: ['#1a1a1a', '#666666', '#fdfdfb', '#1f4e8c', '#e3e3e0'], dark: ['#e8e8e6', '#a0a09c', '#161616', '#8fb4ff', '#333333'] },
+    white:    { light: ['#111111', '#555555', '#ffffff', '#0b57d0', '#e5e5e5'], dark: ['#f2f2f2', '#a3a3a3', '#0d0d0d', '#7cacf8', '#2e2e2e'] },
+    sand:     { light: ['#2b2420', '#7a6a5e', '#f6f1e7', '#8a4b16', '#e3d8c6'], dark: ['#efe6da', '#b3a493', '#1c1814', '#e0a46c', '#3a322a'] },
+    sage:     { light: ['#1f2a24', '#5e6e64', '#f3f6f2', '#2f6b4f', '#d8e2da'], dark: ['#e3ece6', '#9fb2a6', '#121915', '#7cc4a0', '#2a352e'] },
+    navy:     { light: ['#102a43', '#52667a', '#f4f7fb', '#1d4ed8', '#d9e2ec'], dark: ['#e6edf5', '#9fb3c8', '#0b1727', '#7fb2ff', '#22344a'] },
+    bordeaux: { light: ['#2a1a1d', '#6e5a5e', '#fbf8f7', '#8b1e3f', '#eadfe0'], dark: ['#f1e6e8', '#b8a2a7', '#1a1012', '#f08aa5', '#3a2a2d'] },
+    graphite: { light: ['#1e2326', '#5f6b73', '#f5f6f7', '#0f766e', '#dde1e4'], dark: ['#e7ebee', '#9aa6ae', '#121618', '#5eead4', '#2b3236'] }
+  };
+  // Akzentfarben für Links: [hell, dunkel]
+  const ACCENTS = {
+    blue: ['#1f4e8c', '#8fb4ff'], navy: ['#1e3a8a', '#93b4ff'], petrol: ['#0f766e', '#5eead4'],
+    green: ['#2f6b4f', '#7cc4a0'], bordeaux: ['#8b1e3f', '#f08aa5'], red: ['#b42318', '#ff8a80'],
+    orange: ['#c2410c', '#fdba74'], violet: ['#6d28d9', '#c4b5fd'], brown: ['#7c4a1e', '#e0a46c'],
+    graphite: ['#333333', '#d4d4d4']
+  };
+  const KEYS = ['text', 'muted', 'bg', 'link', 'line'];
+
   function applyDesign(D) {
     if (!D) return;
-    const vars = c => ['text', 'muted', 'bg', 'link', 'line'].map(k => color(c?.[k]) ? `--${k}:${color(c[k])};` : '').join('');
-    const light = vars(D.light), dark = D.dark_mode === false ? light : vars(D.dark);
+    const t = THEMES[D.theme] || THEMES.classic;
+    const pal = (mode, i) => {
+      const c = {};
+      KEYS.forEach((k, n) => c[k] = t[mode][n]);
+      if (ACCENTS[D.accent]) c.link = ACCENTS[D.accent][i];
+      const own = D.custom_colors?.[mode] || {};
+      KEYS.forEach(k => { if (color(own[k])) c[k] = color(own[k]); });
+      return KEYS.map(k => `--${k}:${c[k]};`).join('');
+    };
+    const light = pal('light', 0), dark = D.dark_mode === false ? light : pal('dark', 1);
     const v = [];
     if (FONTS[D.font_body]) v.push(`--font-body:${FONTS[D.font_body]}`);
     if (FONTS[D.font_ui]) v.push(`--font-ui:${FONTS[D.font_ui]}`);

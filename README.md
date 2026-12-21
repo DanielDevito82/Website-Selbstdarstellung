@@ -44,7 +44,9 @@ Jede Änderung wird von GitHub protokolliert und lässt sich zurücknehmen.
 
 Unter *1 · Allgemein* → *Design* stellst du ein:
 
-- **Farben** für Text, Nebentext, Hintergrund, Links und Trennlinien, getrennt für den hellen und den dunklen Modus. Farben als Hex-Code eingeben, z. B. `#1f4e8c` (einen Farbwähler findest du z. B. bei einer Google-Suche nach „color picker“).
+- **Farbschema** aus einer Liste wählen (z. B. „Klassisch“, „Sand“, „Salbei“, „Nachtblau“). Jedes Schema bringt passende Farben für den hellen und dunklen Modus mit.
+- **Linkfarbe** aus einer Liste wählen (Blau, Petrol, Bordeaux, Orange …) oder leer lassen, dann passt sie zum Schema.
+- **Eigene Farben** (optional, für Fortgeschrittene): einzelne Farben als Hex-Code wie `#1f4e8c` überschreiben. Leere Felder nehmen die Farbe aus dem Schema.
 - **Dunkler Modus** an oder aus.
 - **Schriften** für den Fließtext und für Menü und Überschriften. Es sind nur Schriften auswählbar, die auf den Geräten schon vorhanden sind. So lädt die Seite nichts von fremden Servern und die Datenschutzerklärung bleibt korrekt.
 - **Schriftgröße, Textbreite, Form und Größe des Fotos**, Bereichsüberschriften in Großbuchstaben ja oder nein.

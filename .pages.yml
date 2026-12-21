@@ -67,25 +67,56 @@ content:
         label: "Design (Farben, Schriften, Größen)"
         type: object
         fields:
-          - name: light
-            label: "Farben – heller Modus (z. B. #1a1a1a)"
-            type: object
-            fields:
-              - { name: text, label: Text, type: string }
-              - { name: muted, label: "Nebentext (Untertitel, Datum, Bereichsüberschriften)", type: string }
-              - { name: bg, label: Hintergrund, type: string }
-              - { name: link, label: Links, type: string }
-              - { name: line, label: "Trennlinien und Foto-Platzhalter", type: string }
+          - name: theme
+            label: Farbschema
+            type: select
+            options:
+              values:
+                - { value: classic, label: "Klassisch – Papierweiß mit Blau" }
+                - { value: white, label: "Reinweiß – Schwarz auf Weiß" }
+                - { value: sand, label: "Sand – warmes Beige mit Braun" }
+                - { value: sage, label: "Salbei – zartes Grün mit Waldgrün" }
+                - { value: navy, label: "Nachtblau – kühles Blau" }
+                - { value: bordeaux, label: "Bordeaux – Weinrot auf Hellrosa" }
+                - { value: graphite, label: "Graphit – Grau mit Petrol" }
+          - name: accent
+            label: "Linkfarbe (leer = passend zum Farbschema)"
+            type: select
+            options:
+              values:
+                - { value: blue, label: Blau }
+                - { value: navy, label: Dunkelblau }
+                - { value: petrol, label: Petrol }
+                - { value: green, label: Grün }
+                - { value: bordeaux, label: Bordeaux }
+                - { value: red, label: Rot }
+                - { value: orange, label: Orange }
+                - { value: violet, label: Violett }
+                - { value: brown, label: Braun }
+                - { value: graphite, label: Graphit }
           - { name: dark_mode, label: "Dunklen Modus anbieten (folgt der Einstellung des Geräts)", type: boolean }
-          - name: dark
-            label: "Farben – dunkler Modus"
+          - name: custom_colors
+            label: "Eigene Farben (optional, für Fortgeschrittene; Hex-Code wie #1f4e8c, leere Felder = Farbschema)"
             type: object
             fields:
-              - { name: text, label: Text, type: string }
-              - { name: muted, label: Nebentext, type: string }
-              - { name: bg, label: Hintergrund, type: string }
-              - { name: link, label: Links, type: string }
-              - { name: line, label: Trennlinien, type: string }
+              - name: light
+                label: Heller Modus
+                type: object
+                fields:
+                  - { name: text, label: Text, type: string }
+                  - { name: muted, label: "Nebentext (Untertitel, Datum, Bereichsüberschriften)", type: string }
+                  - { name: bg, label: Hintergrund, type: string }
+                  - { name: link, label: Links, type: string }
+                  - { name: line, label: "Trennlinien und Foto-Platzhalter", type: string }
+              - name: dark
+                label: Dunkler Modus
+                type: object
+                fields:
+                  - { name: text, label: Text, type: string }
+                  - { name: muted, label: Nebentext, type: string }
+                  - { name: bg, label: Hintergrund, type: string }
+                  - { name: link, label: Links, type: string }
+                  - { name: line, label: Trennlinien, type: string }
           - name: font_body
             label: Schrift für Fließtext und Name
             type: select
