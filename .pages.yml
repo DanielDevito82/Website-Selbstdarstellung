@@ -12,7 +12,7 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: photo, label: "Porträtfoto (quadratisch am schönsten)", type: image }
-      - { name: english, label: "Englische Version anbieten", type: boolean }
+      - { name: german, label: "Deutsche Version anbieten (Englisch ist Standard)", type: boolean }
       - name: sections
         label: "Bereiche ein- und ausschalten"
         type: object
@@ -71,10 +71,10 @@ content:
           - { name: site_url, label: "Adresse der Website (z. B. https://vorname-nachname.de)", type: string }
           - { name: share_image, label: "Vorschaubild für geteilte Links (ideal 1200 × 630 px, sonst wird das Porträt genommen)", type: image }
 
-  - name: de
-    label: "2 · Texte Deutsch"
+  - name: en
+    label: "2 · Texts English (Standard)"
     type: file
-    path: content/de.json
+    path: content/en.json
     format: json
     fields:
       - { name: position, label: "Position · Institut · Universität", type: string }
@@ -101,10 +101,10 @@ content:
       - { name: impressum, label: Impressum, type: rich-text, options: { format: html } }
       - { name: privacy, label: Datenschutzerklärung, type: rich-text, options: { format: html } }
 
-  - name: en
-    label: "3 · Texts English"
+  - name: de
+    label: "3 · Texte Deutsch"
     type: file
-    path: content/en.json
+    path: content/de.json
     format: json
     fields:
       - { name: position, label: "Position · Institut · Universität", type: string }

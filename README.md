@@ -6,9 +6,9 @@ In der Konsole gibt es drei Bereiche:
 
 | Bereich | Was du dort einstellst |
 |---|---|
-| **1 · Allgemein & Ein/Aus-Schalter** | Name, Foto, E-Mail, Adresse, Profile (ORCID, Google Scholar, ResearchGate, Institut …), Publikationen, Vorträge, Suchmaschinen-Angaben. Hier schaltest du jeden Bereich der Website ein oder aus und die englische Version an oder ab. |
-| **2 · Texte Deutsch** | Position, Über mich, Aktuelles, Forschungsprojekte, Impressum, Datenschutzerklärung, Kurzbeschreibung für Google. |
-| **3 · Texts English** | Dasselbe auf Englisch. |
+| **1 · Allgemein & Ein/Aus-Schalter** | Name, Foto, E-Mail, Adresse, Profile (ORCID, Google Scholar, ResearchGate, Institut …), Publikationen, Vorträge, Suchmaschinen-Angaben. Hier schaltest du jeden Bereich der Website ein oder aus und die deutsche Version an oder ab. |
+| **2 · Texts English (Standard)** | Position, Über mich, Aktuelles, Forschungsprojekte, Impressum, Datenschutzerklärung, Kurzbeschreibung für Google. |
+| **3 · Texte Deutsch** | Dasselbe auf Deutsch. |
 
 Die längeren Texte (Über mich, Aktuelles, Projektbeschreibungen, Impressum, Datenschutz) haben einen **Texteditor** wie in Word: fett, kursiv, unterstrichen, Überschriften (für größere Schrift), Listen, Zitate und Links. Links, auch einfach eingetippte Adressen wie `https://…` oder `www.…`, sind auf der Website klickbar. Links zu anderen Websites öffnen sich in einem neuen Tab.
 
@@ -27,7 +27,7 @@ Jeder einzelne Eintrag (Publikation, Vortrag, Meldung, Projekt) hat zusätzlich 
 ## Im Alltag
 
 - **Neue Publikation:** *1 · Allgemein* → *Publikationen* → „Hinzufügen“ → ausfüllen → nach oben ziehen → **Speichern**.
-- **Neue Meldung unter Aktuelles:** *2 · Texte Deutsch* → *Aktuelles* → „Hinzufügen“. Falls die englische Version aktiv ist, auch in *3 · Texts English*.
+- **Neue Meldung unter Aktuelles:** *2 · Texts English* → *Aktuelles* → „Hinzufügen“. Zuerst in *2 · Texts English*, und falls die deutsche Version aktiv ist, auch in *3 · Texte Deutsch*.
 - **Neues Foto:** *1 · Allgemein* → *Porträtfoto* → hochladen → speichern.
 
 Jede Änderung wird von GitHub protokolliert und lässt sich zurücknehmen.
@@ -35,7 +35,7 @@ Jede Änderung wird von GitHub protokolliert und lässt sich zurücknehmen.
 ## Was automatisch passiert
 
 - **Spamschutz:** Die E-Mail-Adresse steht nicht im Quelltext der Seite und erscheint erst, wenn jemand auf „E-Mail-Adresse anzeigen“ klickt.
-- **Sprache:** Besucher mit deutschem Browser sehen Deutsch, alle anderen Englisch. Oben rechts kann man umschalten.
+- **Sprache:** Die Website erscheint standardmäßig auf Englisch. Ist die deutsche Version eingeschaltet, kann man oben rechts umschalten, und die Wahl wird gemerkt. Impressum und Datenschutz bleiben immer auch auf Deutsch abrufbar, weil die deutsche Fassung rechtlich maßgeblich ist.
 - **Suchmaschinen:** Beim Veröffentlichen werden Seitentitel, Beschreibung, Vorschaubild für geteilte Links (LinkedIn, Mastodon, WhatsApp …), strukturierte Personendaten für Google, `sitemap.xml` und `robots.txt` erzeugt.
 
 ## Eigene Domain

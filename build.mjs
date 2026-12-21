@@ -13,9 +13,9 @@ const abs = p => !p ? '' : /^https?:/.test(p) ? p : base ? `${base}/${p.replace(
 const image = abs(S.seo?.share_image || S.photo);
 
 const pages = [
-  ['index.html', S.name, de.description, true],
-  ['impressum.html', `Impressum – ${S.name}`, de.description, false],
-  ['datenschutz.html', `Datenschutz – ${S.name}`, de.description, false]
+  ['index.html', S.name, en.description || de.description, true],
+  ['impressum.html', `Legal notice – ${S.name}`, en.description || de.description, false],
+  ['datenschutz.html', `Privacy – ${S.name}`, en.description || de.description, false]
 ];
 
 mkdirSync('_site', { recursive: true });
@@ -41,7 +41,7 @@ for (const [file, title, desc, index] of pages) {
     image ? `<meta property="og:image" content="${esc(image)}">` : '',
     `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
     file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Person', name: S.name, jobTitle: de.position,
+      '@context': 'https://schema.org', '@type': 'Person', name: S.name, jobTitle: en.position || de.position,
       url: url || undefined, image: image || undefined, sameAs: profiles.length ? profiles : undefined
     }).replace(/</g, '\\u003c')}</script>` : ''
   ].filter(Boolean).join('\n  ');

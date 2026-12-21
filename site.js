@@ -93,13 +93,12 @@
 
   const page = document.body.dataset.page || 'index';
   const app = document.getElementById('app');
-  let S, L = {}, lang = 'de';
+  let S, L = {}, lang = 'en';
 
   function pickLang() {
-    if (!S.english) return 'de';
-    const saved = store.get('lang');
-    if (saved === 'de' || saved === 'en') return saved;
-    return /^de\b/i.test(navigator.language || 'de') ? 'de' : 'en';
+    // Englisch ist Standard. Deutsch nur, wenn eingeschaltet (auf Impressum/Datenschutz immer)
+    // und die Person es zuvor ausgewählt hat.
+    return store.get('lang') === 'de' && germanAvailable() ? 'de' : 'en';
   }
 
   function setMeta(name, content) {
@@ -157,8 +156,10 @@
     return `<header>${img}<div><h1>${esc(S.name)}</h1><p>${esc(L.position)}</p></div></header>`;
   }
 
+  function germanAvailable() { return S.german !== false || page !== 'index'; }
+
   function topBar() {
-    return S.english ? `<div class="top"><button class="lang" id="lang" type="button" lang="${UI[lang].otherLang}">${UI[lang].other}</button></div>` : '';
+    return germanAvailable() ? `<div class="top"><button class="lang" id="lang" type="button" lang="${UI[lang].otherLang}">${UI[lang].other}</button></div>` : '';
   }
 
   function footer() {
@@ -206,7 +207,7 @@
     const get = n => fetch(`content/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r; return r.json(); });
     (S ? Promise.resolve(S) : get('settings')).then(s => {
       S = s;
-      if (!S || !lang || (lang === 'en' && !S.english)) lang = 'de';
+      if (!lang || (lang === 'de' && !germanAvailable())) lang = 'en';
       return get(lang === 'en' ? 'en' : 'de');
     }).then(d => { L = d || {}; render(); })
       .catch(() => { app.innerHTML = `<p>${UI[lang].error}</p>`; });
@@ -215,5 +216,5 @@
   // Start: erst Einstellungen laden, dann Sprache wählen
   fetch('content/settings.json', { cache: 'no-cache' }).then(r => r.json()).then(s => {
     S = s; lang = pickLang(); load();
-  }).catch(() => { app.innerHTML = `<p>${UI.de.error}</p>`; });
+  }).catch(() => { app.innerHTML = `<p>${UI.en.error}</p>`; });
 }
