@@ -22,7 +22,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Eigener Checkout statt actions/checkout, weil dieses Repository das
+      # SHA-256-Format nutzt, das actions/checkout@v4 nicht abrufen kann.
+      - name: Dateien holen
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/configure-pages@v5
       - name: Seite bauen
         run: node build.mjs
