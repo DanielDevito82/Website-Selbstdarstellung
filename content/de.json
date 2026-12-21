@@ -11,12 +11,7 @@
     {
       "show": true,
       "date": "Oktober 2026",
-      "text": "<p>Vortrag auf der Konferenz XY in Hamburg.</p>"
-    },
-    {
-      "show": true,
-      "text": "<table>\n<thead>\n<tr>\n<th>fsgf</th>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n<td>gfg</td>\n<td></td>\n</tr>\n<tr>\n<td>gff</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>fdgdf</p>\n</blockquote>\n<h1>fggfdg</h1>",
-      "url": "test"
+      "text": "<p>Vortrag auf der Konferenz XY in <strong>Hamburg</strong>. </p>"
     }
   ],
   "projects": [
